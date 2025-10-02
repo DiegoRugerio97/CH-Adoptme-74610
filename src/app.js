@@ -1,3 +1,5 @@
+import config from './config/config.js';
+
 import express from 'express';
 import mongoose from 'mongoose';
 import cookieParser from 'cookie-parser';
@@ -8,8 +10,8 @@ import adoptionsRouter from './routes/adoption.router.js';
 import sessionsRouter from './routes/sessions.router.js';
 
 const app = express();
-const PORT = process.env.PORT||8080;
-const connection = mongoose.connect(`URL DE MONGO`)
+const PORT = config.PORT||8080;
+const connection = mongoose.connect(config.MONGO_URL)
 
 app.use(express.json());
 app.use(cookieParser());
